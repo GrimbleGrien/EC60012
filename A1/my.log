@@ -1,0 +1,6 @@
+rajad@Osgiliath2126:/mnt/c/Users/rajad/ACADEMIC/OS/A1$ gcc mycopy.c -o myc
+rajad@Osgiliath2126:/mnt/c/Users/rajad/ACADEMIC/OS/A1$ ./myc src.txt dst.txt
+rajad@Osgiliath2126:/mnt/c/Users/rajad/ACADEMIC/OS/A1$ ./myc src.txt
+Need 2 args to copy program!
+rajad@Osgiliath2126:/mnt/c/Users/rajad/ACADEMIC/OS/A1$ ./myc src1.txt dst.txt
+open: No such file or directory
