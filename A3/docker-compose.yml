@@ -1,0 +1,10 @@
+version: "3.8"
+services:
+  pvm:
+    build: .
+    image: pvm346
+    container_name: pvm346
+    tty: true
+    stdin_open: true
+    volumes:
+      - .:/workspace

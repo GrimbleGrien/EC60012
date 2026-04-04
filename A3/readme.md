@@ -1,124 +1,81 @@
-# PVM with Fortran via Docker on WSL (Windows 11)
+# PVM 3.4.6 via Docker (WSL)
 
-A minimal, working setup for running **PVM (Parallel Virtual Machine) 3.4.6** with **Fortran (gfortran)** support using an Ubuntu 20.04 Docker container inside WSL.
+This repo uses a Docker image to run **PVM 3.4.6** with C/C++ support on Windows 11 + WSL.
 
-## 1. Host Setup: WSL & Docker
+## Host Setup (WSL + Docker)
 
-Run these commands to initialize your environment.
-
-**In Windows PowerShell (Administrator):**
+**Install WSL Ubuntu 20.04 (PowerShell, Admin):**
 
 ```bash
-# Install WSL Ubuntu and enforce WSL 2
-wsl --install -d Ubuntu
+wsl --install -d Ubuntu-20.04
 wsl --set-default-version 2
-
-# Launch WSL
-wsl
-
 ```
 
-**In WSL (Ubuntu) Terminal:**
+**Install Docker in WSL (Ubuntu 20.04):**
 
 ```bash
-# Update host and install Docker
 sudo apt update && sudo apt upgrade -y
 sudo apt install docker.io -y
-
-# Start Docker and launch a Ubuntu 20.04 container
 sudo service docker start
-docker run -it ubuntu:20.04 /bin/bash
-
 ```
 
-## 2. Container Setup: Build PVM
+## Quick Start
 
-You are now **inside the Docker container**. Run the following to install dependencies, fetch PVM, and compile it.
+**Build the image (from this folder):**
 
 ```bash
-# Install dependencies
-apt update && apt install -y build-essential gfortran tcsh wget m4
-
-# Download and extract PVM
-cd /root
-wget http://www.netlib.org/pvm3/pvm3.4.6.tgz
-tar -xzf pvm3.4.6.tgz
-cd pvm3
-
-# Set environment variables
-cat << 'EOF' >> ~/.bashrc
-export PVM_ROOT=$HOME/pvm3
-export PVM_ARCH=`$PVM_ROOT/lib/pvmgetarch`
-export PATH=$PATH:$PVM_ROOT/lib:$PVM_ROOT/bin/$PVM_ARCH
-export PVM_ALLOW_ROOT=1
-EOF
-
-# Apply variables and compile
-source ~/.bashrc
-make
-
+docker build -t pvm346 .
 ```
 
-*(Note: A successful build will populate `~/pvm3/lib/LINUX64/` with binaries like `pvm`, `pvmd3`, `libpvm3.a`, and `libfpvm3.a`)*.
-
-## 3. Usage: Running PVM & Compiling Fortran
-
-**Starting & Testing PVM:**
+**Start PVM (Terminal 1):**
 
 ```bash
-# Launch the PVM console
+docker run -it --rm --name pvm346 -v "$PWD:/workspace" pvm346
 pvm
-
-# Verify the daemon is running (should output: 1 host, 1 data format)
-pvm> conf
-
 ```
 
-**Compiling and Running a Fortran Program:**
-*(Execute the compile command in the standard bash shell, then run the executable from inside the PVM console).*
+**Build + run demo (Terminal 2):**
 
 ```bash
-# Compile
-gfortran program.f -o program -L$PVM_ROOT/lib/$PVM_ARCH -lpvm3 -lfpvm3
-
-# Run (inside PVM console)
-pvm> spawn program
-
+docker exec -it pvm346 /bin/bash
+source /etc/profile.d/pvm.sh
+make -C /workspace run
 ```
 
-## 4. Lifecycle & Quick Reference
-
-### Shutting Down Safely
+**View logs:**
 
 ```bash
-# 1. Stop PVM (Inside PVM console)
-pvm> halt 
-
-# Fallback if pvmd3 daemon hangs: pkill pvmd3
-
-# 2. Exit the container
-exit
-
-# 3. Shutdown WSL completely (Optional - in PowerShell)
-wsl --shutdown
-
+cat /workspace/pvm_demo.log
+# or fallback
+cat /tmp/pvm_demo.log
 ```
 
-### Resuming Work Later (Summary Workflow)
+## Useful PVM Commands
 
-When you return to WSL, your compiled environment is saved in the container.
+Inside the PVM console:
+
+```text
+conf
+halt
+```
+
+## Build/Run Notes
+
+- The container starts in `/workspace` by default.
+- The image also includes `/opt/pvm_demo.c` if you do not mount the workspace.
+- `PVM_DPATH` includes `/workspace`, so `spawn pvm_demo` should work.
+- If it does not: `spawn /workspace/pvm_demo`.
+
+## Compose (Optional)
 
 ```bash
-# 1. Start Docker service
-sudo service docker start
+docker compose up --build
+```
 
-# 2. Find your container ID
-docker ps -a
+## Make Targets
 
-# 3. Restart and attach to the container
-docker start -ai <container_id>
-
-# 4. Start PVM
-pvm
-
+```bash
+make        # build demo
+make run    # build + run demo (clears lock)
+make clean
 ```
