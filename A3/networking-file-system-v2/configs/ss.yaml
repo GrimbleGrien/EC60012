@@ -1,0 +1,14 @@
+node:
+  id: ss-1
+  root_path: data/ss1
+  epoch: 1
+bind:
+  host: 127.0.0.1
+  port: 9101
+nm:
+  host: 127.0.0.1
+  port: 9000
+health:
+  heartbeat_interval_ms: 1000
+pvm:
+  enabled: false

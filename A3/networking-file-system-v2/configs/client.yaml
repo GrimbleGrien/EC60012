@@ -1,0 +1,8 @@
+nm:
+  host: 127.0.0.1
+  port: 9000
+client:
+  request_timeout_ms: 2000
+  retry_count: 2
+  retry_backoff_ms: 150
+  client_id: cli-1

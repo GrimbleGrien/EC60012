@@ -1,0 +1,16 @@
+bind:
+  host: 127.0.0.1
+  port: 9000
+health:
+  heartbeat_interval_ms: 1000
+  miss_threshold: 3
+  stabilization_ticks: 2
+lock:
+  ttl_ms: 5000
+  wait_ms: 2500
+  poll_ms: 50
+storage:
+  wal_path: state/nm.wal
+  snapshot_path: state/nm.snapshot
+pvm:
+  enabled: false
