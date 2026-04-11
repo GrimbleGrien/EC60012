@@ -1,0 +1,11 @@
+NM listening on 127.0.0.1:9000
+[NM][route] request op=read path=beta client=cli-1
+[NM][route] success op=read path=beta node=ss-1 token=lock-1775886389-1
+[NM][route] request op=write path=beta client=cli-1
+[NM][route] success op=write path=beta node=ss-1 token=lock-1775886409-2
+[NM][route] request op=write path=beta client=cli-1
+[NM][route] success op=write path=beta node=ss-1 token=lock-1775886460-3
+[NM][route] request op=write path=beta client=cli-1
+[NM][route] success op=write path=beta node=ss-1 token=lock-1775886501-4
+[NM][route] request op=write path=lotr client=cli-1
+[NM][route] success op=write path=lotr node=ss-1 token=lock-1775886631-5

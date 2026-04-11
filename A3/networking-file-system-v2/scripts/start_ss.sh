@@ -13,4 +13,4 @@ fi
 mkdir -p state data/ss1
 
 echo "Starting SS on configs/ss.yaml"
-exec ./bin/ss configs/ss.yaml | tee state/ss.log
+exec ./bin/ss configs/ss.yaml 2>&1 | tee state/ss.log

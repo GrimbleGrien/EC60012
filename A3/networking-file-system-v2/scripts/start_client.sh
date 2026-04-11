@@ -14,7 +14,7 @@ mkdir -p state data/ss1
 
 echo "Starting client on configs/client.yaml"
 if command -v stdbuf >/dev/null 2>&1; then
-  exec stdbuf -o0 -e0 ./bin/client configs/client.yaml | tee state/client.log
+  exec stdbuf -o0 -e0 ./bin/client configs/client.yaml 2>&1 | tee state/client.log
 else
-  exec ./bin/client configs/client.yaml | tee state/client.log
+  exec ./bin/client configs/client.yaml 2>&1 | tee state/client.log
 fi

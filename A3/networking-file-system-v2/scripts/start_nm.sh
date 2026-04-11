@@ -16,4 +16,4 @@ chmod +x scripts/build.sh scripts/test.sh
 mkdir -p state data/ss1
 
 echo "Starting NM on configs/nm.yaml"
-exec ./bin/nm configs/nm.yaml | tee state/nm.log
+exec ./bin/nm configs/nm.yaml 2>&1 | tee state/nm.log

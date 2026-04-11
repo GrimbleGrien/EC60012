@@ -3,6 +3,16 @@
 This module runs in the same Ubuntu Docker container used by `A3`.  
 Path inside container: `/workspace/networking-file-system-v2`.
 
+## Distributed Simulation Modes (Confirmed)
+
+This project is designed to be simulated as a distributed system in **multiple deployment modes**:
+
+- **Single Docker container (current quick-start):** run `nm`, `ss`, and `client` as separate processes/terminals.
+- **Multiple Docker containers:** run each role (`nm`, `ss`, `client`) in separate containers on the same Docker network.
+- **Multiple machines/VMs:** run `nm` and one or more `ss` nodes on different hosts and point configs to reachable IP/port values.
+
+As long as each node can reach the configured host/port endpoints over TCP, the same binaries and protocol flow apply.
+
 ## What It Provides
 
 - Naming/metadata service (`nm`) with registry, routing, health monitor, and lock manager

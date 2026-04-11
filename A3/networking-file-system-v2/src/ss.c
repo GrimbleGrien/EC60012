@@ -39,9 +39,8 @@ static int path_join2(const char *a, const char *b, char *out, size_t cap) {
 
 static int join_root(const char *rel, char *out, size_t cap) {
     if (!rel || !out || cap == 0) return -1;
-    if (rel[0] == '/') {
-        return safe_copy(out, cap, rel);
-    }
+    while (*rel == '/') rel++;
+    if (*rel == '\0') return -1;
     return path_join2(g_cfg.root_path, rel, out, cap);
 }
 
@@ -123,6 +122,27 @@ static void json_escape(const char *in, char *out, int cap) {
         }
     }
     out[j] = '\0';
+}
+
+static size_t decode_escapes(const char *in, char *out, size_t cap) {
+    size_t j = 0;
+    for (size_t i = 0; in[i] != '\0' && j + 1 < cap; i++) {
+        if (in[i] == '\\' && in[i + 1] != '\0') {
+            i++;
+            if (in[i] == 'n') out[j++] = '\n';
+            else if (in[i] == 'r') out[j++] = '\r';
+            else if (in[i] == 't') out[j++] = '\t';
+            else if (in[i] == '\\') out[j++] = '\\';
+            else {
+                out[j++] = '\\';
+                if (j + 1 < cap) out[j++] = in[i];
+            }
+        } else {
+            out[j++] = in[i];
+        }
+    }
+    out[j] = '\0';
+    return j;
 }
 
 static void reindex_recursive(const char *abs_dir, const char *rel_dir, int *scanned, int *upserted, int *failed) {
@@ -278,7 +298,9 @@ static void handle_data_request(int sock, const char *req) {
             send_frame(sock, "{\"status\":\"error\",\"error_code\":101,\"message\":\"open failed\"}");
             return;
         }
-        fwrite(data, 1, strlen(data), fp);
+        char decoded[MAX_DATA];
+        size_t n = decode_escapes(data, decoded, sizeof(decoded));
+        fwrite(decoded, 1, n, fp);
         fclose(fp);
         (void)nm_update_file(path);
         send_frame(sock, "{\"status\":\"ok\",\"message\":\"write successful\"}");

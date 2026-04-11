@@ -133,8 +133,9 @@ int send_json_request(const char *host, int port, int timeout_ms, const char *js
 }
 
 static const char *find_key(const char *json, const char *key) {
-    static char token[128];
-    snprintf(token, sizeof(token), "\"%s\"", key);
+    char token[128];
+    int wrote = snprintf(token, sizeof(token), "\"%s\"", key);
+    if (wrote <= 0 || wrote >= (int)sizeof(token)) return NULL;
     return strstr(json, token);
 }
 

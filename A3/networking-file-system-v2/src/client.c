@@ -14,6 +14,11 @@ static void clear_stdin_line(void) {
     }
 }
 
+static void trim_newline(char *s) {
+    size_t n = strlen(s);
+    if (n > 0 && s[n - 1] == '\n') s[n - 1] = '\0';
+}
+
 static int nm_call(const char *req, char *resp, int cap) {
     return send_json_request(g_cfg.nm.host, g_cfg.nm.port, g_cfg.request_timeout_ms, req, resp, cap);
 }
@@ -21,7 +26,9 @@ static int nm_call(const char *req, char *resp, int cap) {
 static void release_lock(const char *token_id) {
     char req[512], resp[512];
     snprintf(req, sizeof(req), "{\"op\":\"release_lock\",\"request_id\":\"release\",\"token_id\":\"%s\"}", token_id);
-    nm_call(req, resp, sizeof(resp));
+    if (nm_call(req, resp, sizeof(resp)) != 0) {
+        printf("Warning: failed to release lock token %s\n", token_id);
+    }
 }
 
 static int route_request(const char *user_op, const char *path, const char *dest, char *host, int *port, char *token) {
@@ -148,12 +155,13 @@ int main(int argc, char **argv) {
         }
 
         if (choice == 2) {
-            printf("Enter append data (no spaces): ");
-            if (scanf("%32767s", data) != 1) {
+            printf("Enter append data (use \\\\n for newline): ");
+            clear_stdin_line();
+            if (!fgets(data, sizeof(data), stdin)) {
                 printf("Invalid data input.\n");
-                clear_stdin_line();
                 continue;
             }
+            trim_newline(data);
             perform_operation("write", path, "", data);
         } else if (choice == 6) {
             printf("Enter destination path: ");
