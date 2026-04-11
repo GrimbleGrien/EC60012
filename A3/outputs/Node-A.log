@@ -1,0 +1,65 @@
+==================================
+#   Host A: configs/nm.yaml
+==================================
+rajad@Osgiliath2126:/mnt/c/Users/rajad/ACADEMIC/EC60012/A3/networking-file-system-v2$ ./scripts/build.sh
+rm -f bin/nm.exe bin/ss.exe bin/client.exe bin/test_lock.exe bin/test_config.exe bin/test_state.exe 2>/dev/null || rm -f bin/nm bin/ss bin/client bin/test_lock bin/test_config bin/test_state
+gcc -Wall -Wextra -O2 -Iinclude -pthread -o bin/nm src/util.c src/config.c src/pvm_agent.c src/nm.c src/state_store.c src/lock_manager.c 
+gcc -Wall -Wextra -O2 -Iinclude -pthread -o bin/ss src/util.c src/config.c src/pvm_agent.c src/ss.c 
+gcc -Wall -Wextra -O2 -Iinclude -pthread -o bin/client src/util.c src/config.c src/pvm_agent.c src/client.c 
+gcc -Wall -Wextra -O2 -Iinclude -pthread -o bin/test_lock tests/test_lock.c src/lock_manager.c src/util.c 
+gcc -Wall -Wextra -O2 -Iinclude -pthread -o bin/test_config tests/test_config.c src/config.c
+gcc -Wall -Wextra -O2 -Iinclude -pthread -o bin/test_state tests/test_state.c src/state_store.c src/config.c
+rajad@Osgiliath2126:/mnt/c/Users/rajad/ACADEMIC/EC60012/A3/networking-file-system-v2$ pkill -f './bin/nm|./bin/ss|./bin/client' || true
+rajad@Osgiliath2126:/mnt/c/Users/rajad/ACADEMIC/EC60012/A3/networking-file-system-v2$ ./scripts/start_nm.sh
+rm -f bin/nm.exe bin/ss.exe bin/client.exe bin/test_lock.exe bin/test_config.exe bin/test_state.exe 2>/dev/null || rm -f bin/nm bin/ss bin/client bin/test_lock bin/test_config bin/test_state
+gcc -Wall -Wextra -O2 -Iinclude -pthread -o bin/nm src/util.c src/config.c src/pvm_agent.c src/nm.c src/state_store.c src/lock_manager.c 
+gcc -Wall -Wextra -O2 -Iinclude -pthread -o bin/ss src/util.c src/config.c src/pvm_agent.c src/ss.c 
+gcc -Wall -Wextra -O2 -Iinclude -pthread -o bin/client src/util.c src/config.c src/pvm_agent.c src/client.c 
+gcc -Wall -Wextra -O2 -Iinclude -pthread -o bin/test_lock tests/test_lock.c src/lock_manager.c src/util.c 
+gcc -Wall -Wextra -O2 -Iinclude -pthread -o bin/test_config tests/test_config.c src/config.c
+gcc -Wall -Wextra -O2 -Iinclude -pthread -o bin/test_state tests/test_state.c src/state_store.c src/config.c
+Starting NM on configs/nm.yaml
+NM listening on 100.114.141.100:9000
+[NM][route] request op=read path=hello client=cli-1
+[NM][route] success op=read path=hello node=ss-1 token=lock-1775896807-1
+[NM][route] request op=read path=hello client=cli-a1
+[NM][route] success op=read path=hello node=ss-1 token=lock-1775896821-2
+[NM][route] request op=create path=aditya client=cli-a1
+[NM][route] success op=create path=aditya node=ss-1 token=lock-1775896860-3
+[NM][route] request op=write path=aditya client=cli-a1
+[NM][route] success op=write path=aditya node=ss-1 token=lock-1775896877-4
+[NM][route] request op=read path=aditya client=cli-1
+[NM][route] success op=read path=aditya node=ss-1 token=lock-1775896893-5
+[NM][route] request op=create path=pawan client=cli-1
+[NM][route] success op=create path=pawan node=ss-1 token=lock-1775896915-6
+[NM][route] request op=write path=pawan client=cli-1
+[NM][route] success op=write path=pawan node=ss-1 token=lock-1775896943-7
+[NM][route] request op=read path=pawan client=cli-a1
+[NM][route] success op=read path=pawan node=ss-1 token=lock-1775896959-8
+
+==================================
+#   Client A: configs/client.yaml
+==================================
+rajad@Osgiliath2126:/mnt/c/Users/rajad/ACADEMIC/EC60012/A3/networking-file-system-v2$ ./scripts/start_client.sh
+Starting client on configs/client.yaml
+
+1.Read 2.Write 3.Info 4.Create 5.Delete 6.Copy 7.Exit
+Enter choice: 1
+Enter file path: hello
+Read data: hello world\nfrom client B
+
+1.Read 2.Write 3.Info 4.Create 5.Delete 6.Copy 7.Exit
+Enter choice: 4
+Enter file path: aditya
+Operation successful
+
+1.Read 2.Write 3.Info 4.Create 5.Delete 6.Copy 7.Exit
+Enter choice: 2
+Enter file path: aditya
+Enter append data (use \\n for newline): hello pawan
+Operation successful
+
+1.Read 2.Write 3.Info 4.Create 5.Delete 6.Copy 7.Exit
+Enter choice: 1
+Enter file path: pawan
+Read data: this is my OS project

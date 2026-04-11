@@ -1,18 +1,15 @@
 
 1.Read 2.Write 3.Info 4.Create 5.Delete 6.Copy 7.Exit
-Enter choice: Enter file path: Read data: hellopvm
+Enter choice: Enter file path: Read data: hello world\nfrom client B
+
+1.Read 2.Write 3.Info 4.Create 5.Delete 6.Copy 7.Exit
+Enter choice: Enter file path: Operation successful
 
 1.Read 2.Write 3.Info 4.Create 5.Delete 6.Copy 7.Exit
 Enter choice: Enter file path: Enter append data (use \\n for newline): Operation successful
 
 1.Read 2.Write 3.Info 4.Create 5.Delete 6.Copy 7.Exit
-Enter choice: Enter file path: Enter append data (use \\n for newline): Operation successful
-
-1.Read 2.Write 3.Info 4.Create 5.Delete 6.Copy 7.Exit
-Enter choice: Enter file path: Enter append data (use \\n for newline): Operation successful
-
-1.Read 2.Write 3.Info 4.Create 5.Delete 6.Copy 7.Exit
-Enter choice: Enter file path: Enter append data (use \\n for newline): Operation successful
+Enter choice: Enter file path: Read data: this is my OS project
 
 1.Read 2.Write 3.Info 4.Create 5.Delete 6.Copy 7.Exit
 Enter choice: 

@@ -1,0 +1,35 @@
+==============================================
+# Server Log: configs/ss.yaml
+==============================================
+pawankumar@MrPK:/mnt/c/AllPKfile/5th year/10th sem/Adv opresting system/EC60012/A3/networking-file-system-v2$ ./scripts/start_ss.sh 
+Starting SS on configs/ss.yaml
+[SS] register ok node=ss-1 nm=100.114.141.100:9000
+[SS] reindex scanned=1 upserted=1 failed=0
+SS[ss-1] listening on 100.126.13.28:9101 root=data/ss1
+
+==============================================
+# Client Log: configs/client.yaml
+==============================================
+pawankumar@MrPK:/mnt/c/AllPKfile/5th year/10th sem/Adv opresting system/EC60012/A3/networking-file-system-v2$ ./scripts/start_client.sh 
+Starting client on configs/client.yaml
+
+1.Read 2.Write 3.Info 4.Create 5.Delete 6.Copy 7.Exit
+Enter choice: 1
+Enter file path: hello
+Read data: hello world\nfrom client B
+
+1.Read 2.Write 3.Info 4.Create 5.Delete 6.Copy 7.Exit
+Enter choice: 1
+Enter file path: aditya
+Read data: hello pawan
+
+1.Read 2.Write 3.Info 4.Create 5.Delete 6.Copy 7.Exit
+Enter choice: 4
+Enter file path: pawan
+Operation successful
+
+1.Read 2.Write 3.Info 4.Create 5.Delete 6.Copy 7.Exit
+Enter choice: 2
+Enter file path: pawan
+Enter append data (use \\n for newline): this is my OS project
+Operation successful

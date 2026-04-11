@@ -13,6 +13,58 @@ This project is designed to be simulated as a distributed system in **multiple d
 
 As long as each node can reach the configured host/port endpoints over TCP, the same binaries and protocol flow apply.
 
+## Tailscale Setup (WSL / Internet)
+
+For internet-connected machines behind NAT/Wi-Fi routers, use Tailscale IPs (`100.x.x.x`) instead of public IP + port forwarding.
+
+Install in WSL Ubuntu (both machines):
+
+```bash
+curl -fsSL https://tailscale.com/install.sh | sh
+sudo tailscale up
+tailscale ip -4
+```
+
+Use those IPs in config:
+
+- Machine A (`nm`): set `configs/nm.yaml` `bind.host` to `A_TS_IP`
+- Machine B (`ss`): set `configs/ss.yaml` `bind.host` to `B_TS_IP`, `nm.host` to `A_TS_IP`
+- Machine B (`client`): set `configs/client.yaml` `nm.host` to `A_TS_IP`
+
+Important for cross-machine reads/writes:
+
+- `client -> ss` is a direct connection.
+- If A's client reads files stored on B, A must also reach B's `ss` endpoint.
+- With different Tailscale accounts, use device sharing in both directions if both sides need direct access.
+
+Full 2-machine templates: see `setup.md`.
+
+Useful Tailscale connectivity checks:
+
+```bash
+# local node + peers
+tailscale status
+
+# network health (DERP/UDP/NAT)
+tailscale netcheck
+
+# show this machine's tailnet IPv4
+tailscale ip -4
+
+# test direct reachability to peer (replace with peer TS IP)
+tailscale ping <PEER_TS_IP>
+
+# on peer machine, verify service port (replace values)
+nc -vz <PEER_TS_IP> 9000
+nc -vz <PEER_TS_IP> 9101
+```
+
+Expected before DFS start:
+
+- Both machines visible in `tailscale status`
+- `tailscale ping` succeeds both ways when both sides need direct `client -> ss` access
+- `tailscale netcheck` shows a valid nearest DERP (not `unknown`)
+
 ## What It Provides
 
 - Naming/metadata service (`nm`) with registry, routing, health monitor, and lock manager

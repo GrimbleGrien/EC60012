@@ -1,5 +1,5 @@
 bind:
-  host: 127.0.0.1
+  host: 100.114.141.100
   port: 9000
 health:
   heartbeat_interval_ms: 1000

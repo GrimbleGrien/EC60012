@@ -118,6 +118,7 @@ Copy each machine's Tailscale IPv4:
 - `B_TS_IP` for Machine B (SS/client)
 
 ### Step B: Use Tailscale IPs in DFS configs
+**Note.** You need to share devices to each other to allow two way file transfer. In Tailscale Admin Console, use email id to share link. For best results use mobile data for connection.
 
 Machine A (`configs/nm.yaml`):
 

@@ -1,11 +1,17 @@
-NM listening on 127.0.0.1:9000
-[NM][route] request op=read path=beta client=cli-1
-[NM][route] success op=read path=beta node=ss-1 token=lock-1775886389-1
-[NM][route] request op=write path=beta client=cli-1
-[NM][route] success op=write path=beta node=ss-1 token=lock-1775886409-2
-[NM][route] request op=write path=beta client=cli-1
-[NM][route] success op=write path=beta node=ss-1 token=lock-1775886460-3
-[NM][route] request op=write path=beta client=cli-1
-[NM][route] success op=write path=beta node=ss-1 token=lock-1775886501-4
-[NM][route] request op=write path=lotr client=cli-1
-[NM][route] success op=write path=lotr node=ss-1 token=lock-1775886631-5
+NM listening on 100.114.141.100:9000
+[NM][route] request op=read path=hello client=cli-1
+[NM][route] success op=read path=hello node=ss-1 token=lock-1775896807-1
+[NM][route] request op=read path=hello client=cli-a1
+[NM][route] success op=read path=hello node=ss-1 token=lock-1775896821-2
+[NM][route] request op=create path=aditya client=cli-a1
+[NM][route] success op=create path=aditya node=ss-1 token=lock-1775896860-3
+[NM][route] request op=write path=aditya client=cli-a1
+[NM][route] success op=write path=aditya node=ss-1 token=lock-1775896877-4
+[NM][route] request op=read path=aditya client=cli-1
+[NM][route] success op=read path=aditya node=ss-1 token=lock-1775896893-5
+[NM][route] request op=create path=pawan client=cli-1
+[NM][route] success op=create path=pawan node=ss-1 token=lock-1775896915-6
+[NM][route] request op=write path=pawan client=cli-1
+[NM][route] success op=write path=pawan node=ss-1 token=lock-1775896943-7
+[NM][route] request op=read path=pawan client=cli-a1
+[NM][route] success op=read path=pawan node=ss-1 token=lock-1775896959-8
